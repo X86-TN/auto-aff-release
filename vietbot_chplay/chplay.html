@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VietBot Studio — Nạp Phần Mềm & AI Cho Chatbot - Ứng dụng trên Google Play</title>
+  <style>
+    :root {
+      --gp-green: #01875f;
+      --gp-green-hover: #016b4b;
+      --bg: #0b0f19;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Google Sans', 'Roboto', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .gp-topbar {
+      background: #111827;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .gp-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .gp-container {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+    .gp-hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .app-icon-big {
+      width: 116px;
+      height: 116px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #10b981, #0284c7, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      box-shadow: 0 12px 28px rgba(16,185,129,0.35);
+      flex-shrink: 0;
+    }
+    .hero-info { flex: 1; min-width: 280px; }
+    .app-name { font-size: 28px; font-weight: 800; line-height: 1.25; }
+    .dev-name {
+      color: #34d399;
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: 6px;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin: 18px 0;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-item { text-align: center; }
+    .meta-val { font-weight: 800; font-size: 16px; color: #fff; }
+    .meta-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .install-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .btn-gp-install {
+      background: var(--gp-green);
+      color: #fff;
+      padding: 13px 32px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+    .btn-gp-install:hover { background: var(--gp-green-hover); transform: translateY(-1px); }
+    .btn-gp-outline {
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #334155;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #34d399;
+    }
+    .feature-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(16,185,129,0.14);
+      border: 1px solid rgba(16,185,129,0.35);
+      color: #6ee7b7;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin: 0 6px 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="gp-topbar">
+    <div class="gp-brand">
+      <span>▶️</span>
+      <span>Google Play Store • VietBot Studio Official</span>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <a href="/" class="btn-gp-outline" style="padding:8px 16px; font-size:13px;">🤖 Mở Giao Diện Điều Khiển Chatbot</a>
+    </div>
+  </div>
+
+  <div class="gp-container">
+    <div class="gp-hero">
+      <div class="app-icon-big">🤖</div>
+      <div class="hero-info">
+        <div class="app-name">VietBot Studio — Nạp Phần Mềm & AI Cho Chatbot</div>
+        <div class="dev-name">
+          👑 Nhà phát triển: Đỗ Quang Hải (Đồng sáng lập: Nguyễn Thị Yến Nhi) • Đã xác minh chính chủ ✓
+        </div>
+        <div style="font-size:13px; color:#fbbf24; margin-top:4px; font-weight:700;">
+          📞 Hotline / Zalo Hỗ Trợ 24/7: 0879968868 • ✉️ Email: dqhai183979@gmail.com • Package: com.quanghai.vietbot.flasher
+        </div>
+
+        <div class="meta-strip">
+          <div class="meta-item">
+            <div class="meta-val">5.0 ★</div>
+            <div class="meta-lbl">1.280 bài đánh giá</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-val">v9.1.0</div>
+            <div class="meta-lbl">VersionCode: 91</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-val">31 Phần mềm</div>
+            <div class="meta-lbl">27 Siêu Công Cụ AI</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-val">Miễn phí</div>
+            <div class="meta-lbl">Đã ký SHA-256</div>
+          </div>
+        </div>
+
+        <div class="install-row">
+          <a href="https://raw.githubusercontent.com/X86-TN/auto-aff-release/main/vietbot_chplay/VietBot_Studio_Flasher_Install.apk" class="btn-gp-install">
+            ☁️ Tải & Cài Đặt Từ Cloud Quốc Tế (.APK — 4G/5G/Wi-Fi)
+          </a>
+          <a href="/download/VietBot_Studio_Flasher_Install.apk" class="btn-gp-outline">
+            📲 Tải Nhanh Qua Wi-Fi Nội Bộ (.APK)
+          </a>
+          <a href="/" class="btn-gp-outline">
+            🚀 Mở Ngay Bản Web App Trực Tuyến
+          </a>
+          <button onclick="openPlayConsoleAutoFiller()" class="btn-gp-outline" style="color:#fbbf24; border-color:#f59e0b;">
+            🏪 Mở Google Play Console (Tự Động Điền 100%)
+          </button>
+        </div>
+      </div>
+
+      <!-- QR Code cài đặt lên điện thoại (Cloud Global 4G/5G/Wi-Fi) -->
+      <div style="background:#050811; border:1px solid rgba(16,185,129,0.4); border-radius:16px; padding:14px; text-align:center;">
+        <div style="background:#fff; padding:6px; border-radius:10px; display:inline-block;">
+          <img src="/api/qr_svg?url=https://raw.githubusercontent.com/X86-TN/auto-aff-release/main/vietbot_chplay/VietBot_Studio_Flasher_Install.apk" alt="QR Cloud APK" style="width:128px; height:128px; display:block;" />
+        </div>
+        <div style="font-size:12px; color:#34d399; font-weight:800; margin-top:8px;">
+          📷 Quét QR Tải Từ Cloud (Mọi Mạng 4G/Wi-Fi)
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="section-card">
+          <div class="section-title">📖 Giới Thiệu Về Ứng Dụng Này (Phiên bản v9.1.0 Ultimate)</div>
+          <div style="margin-bottom:12px;">
+            <span class="feature-badge">📲 Cập nhật OTA Điện thoại</span>
+            <span class="feature-badge">🤖 Gemini 2.5 Pro + ChatGPT 4o</span>
+            <span class="feature-badge">🕹️ Lái Robot Ricky War Tank</span>
+            <span class="feature-badge">🇻🇳 Tiếng Việt 3 Miền Bắc-Trung-Nam</span>
+            <span class="feature-badge">📶 Bluetooth 5.0 & Loa XDOBO</span>
+            <span class="feature-badge">🎵 Trạm DJ Nhạc YouTube</span>
+            <span class="feature-badge">🛒 MC Livestream Chốt Đơn</span>
+          </div>
+          <p style="font-size:14px; color:#d1d5db; line-height:1.7;">
+            <strong>VietBot Studio & Firmware Flasher v9.1 Ultimate</strong> là ứng dụng chuyên dụng giúp nạp phần mềm, Firmware (<code>.bin</code>), cấy trí tuệ nhân tạo <strong>Google Gemini 2.5 Pro + OpenAI ChatGPT GPT-4o</strong>, gói ngôn ngữ <strong>Tiếng Việt 3 miền Bắc - Trung - Nam</strong> và điều khiển <strong>Robot Ricky War Tank</strong> trực tiếp từ điện thoại di động và máy tính.<br/><br/>
+            • <strong>4 Cổng Kết Nối Điện Thoại &harr; Chatbot (`84:C7:BB:59:78:54`):</strong> Nạp không dây qua Wi-Fi/4G Cloud OTA (<code>#2736050</code>), bắt sóng Bluetooth 5.0 BLE, bắt Wi-Fi riêng <code>Xiaozhi-AP</code> hoặc cắm cáp sạc điện thoại USB-C OTG (<code>460800 baud</code>).<br/>
+            • <strong>31 Phần Mềm & 27 Siêu Công Cụ AI:</strong> Tích hợp Trạm DJ phát nhạc YouTube/Karaoke ra Loa Bluetooth, Trợ lý MC Livestream tự động rao bán hàng Cao Lá Tây Bắc, Thông dịch viên đa ngôn ngữ Việt - Trung - Anh - Hàn - Nhật, Camera AI quan sát từ xa và Quản lý Pin LiPo 95%.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-card">
+          <div class="section-title">👑 Thông Tin Liên Hệ Nhà Phát Triển</div>
+          <div style="font-size:14px; color:#e5e7eb; line-height:1.8;">
+            • 👤 <strong>Tác giả & Chủ nhân:</strong> <strong>Đỗ Quang Hải</strong><br/>
+            • 👩‍💼 <strong>Đồng sáng lập:</strong> <strong>Nguyễn Thị Yến Nhi</strong><br/>
+            • 📞 <strong>Hotline / Zalo Hỗ Trợ 24/7:</strong> <a href="tel:0879968868" style="color:#fbbf24; font-weight:800;">0879968868</a><br/>
+            • 💬 <strong>Chat Zalo Trực Tiếp:</strong> <a href="https://zalo.me/0879968868" target="_blank" style="color:#38bdf8; font-weight:800;">zalo.me/0879968868</a><br/>
+            • ✉️ <strong>Email:</strong> <a href="mailto:dqhai183979@gmail.com" style="color:#34d399;">dqhai183979@gmail.com</a><br/>
+            • 🌐 <strong>Facebook:</strong> <strong>Đỗ Quang Hải</strong>
+          </div>
+          <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border); display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="tel:0879968868" class="btn-gp-install" style="flex:1; justify-content:center; padding:10px;">📞 Gọi 0879968868</a>
+            <a href="https://zalo.me/0879968868" target="_blank" class="btn-gp-outline" style="flex:1; justify-content:center; padding:10px;">💬 Nhắn Zalo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function openPlayConsoleAutoFiller() {
+      await fetch('/api/open_chplay_console', {method: 'POST', body: '{}'});
+      alert('Đã mở trang Google Play Console kèm Trợ Lý Tự Động Điền Hồ Sơ Đỗ Quang Hải (0879968868) & Thư mục chứa file .AAB trên màn hình!');
+    }
+  </script>
+</body>
+</html>
