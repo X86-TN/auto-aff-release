@@ -1731,5 +1731,362 @@
       speakCar(`Đã nhận thanh toán ${amount} đồng và kích hoạt bản quyền AI Ultra cho xe biển số ${plate}`);
     }
   </script>
+
+<!-- === OTOVIET 7-DAY FREE TRIAL & VIETQR GUARD START === -->
+<style>
+  #otoviet-trial-badge {
+    position: fixed;
+    top: 10px;
+    right: 12px;
+    z-index: 99990;
+    background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,41,59,0.95));
+    border: 1.5px solid #f59e0b;
+    color: #fde047;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  #otoviet-trial-badge.vip-active {
+    border-color: #10b981;
+    color: #34d399;
+  }
+  #otoviet-trial-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(2, 6, 23, 0.88);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .ov-modal-box {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+    border: 2px solid #38bdf8;
+    border-radius: 24px;
+    max-width: 520px;
+    width: 100%;
+    padding: 22px;
+    color: #f8fafc;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  .ov-modal-box.expired {
+    border-color: #ef4444;
+  }
+  .ov-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .ov-sub {
+    font-size: 13px;
+    color: #38bdf8;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .ov-status-box {
+    background: rgba(2, 6, 23, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .ov-plans {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .ov-plan {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1.5px solid rgba(245, 158, 11, 0.45);
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+  }
+  .ov-plan-name { font-size: 12px; font-weight: 800; color: #fbbf24; }
+  .ov-plan-price { font-size: 19px; font-weight: 900; color: #fff; margin: 4px 0; }
+  .ov-plan-desc { font-size: 11px; color: #94a3b8; }
+  .ov-key-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .ov-input {
+    flex: 1;
+    background: #020617;
+    border: 1.5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 11px 13px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+  .ov-btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-weight: 800;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .ov-btn-close {
+    width: 100%;
+    margin-top: 12px;
+    background: rgba(255,255,255,0.1);
+    color: #cbd5e1;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+
+<div id="otoviet-trial-badge" onclick="window.openOtoVietTrialModal()">
+  <span id="otoviet-trial-badge-text">⏳ DÙNG THỬ 7 NGÀY: Đang kiểm tra...</span>
+</div>
+
+<div id="otoviet-trial-modal">
+  <div class="ov-modal-box" id="ov-modal-card">
+    <div class="ov-title" id="ov-modal-title">🇻🇳 BẢN QUYỀN Ô TÔ VIỆT THÔNG MINH</div>
+    <div class="ov-sub" id="ov-modal-sub">Chế Độ Dùng Thử Miễn Phí 7 Ngày (Full Tính Năng VIP)</div>
+
+    <div class="ov-status-box">
+      <div>📱 <strong>Mã Thiết Bị Của Bạn:</strong> <span id="ov-device-id" style="color:#fde047;font-weight:900;font-size:15px;">OTOVIET-0000</span></div>
+      <div>⏳ <strong>Trạng Thái Bản Quyền:</strong> <span id="ov-status-text" style="color:#34d399;font-weight:800;">Đang dùng thử miễn phí 7 ngày</span></div>
+      <div>📅 <strong>Thời Gian Còn Lại:</strong> <span id="ov-time-left" style="color:#38bdf8;font-weight:800;">7 ngày 00 giờ</span></div>
+    </div>
+
+    <div class="ov-plans">
+      <div class="ov-plan">
+        <div class="ov-plan-name">🌟 GÓI VIP 1 NĂM</div>
+        <div class="ov-plan-price">299.000đ</div>
+        <div class="ov-plan-desc">Full Bản đồ, Tốc độ, AI, YouTube 12 tháng</div>
+      </div>
+      <div class="ov-plan" style="border-color:#38bdf8;">
+        <div class="ov-plan-name" style="color:#38bdf8;">👑 GÓI TRỌN ĐỜI</div>
+        <div class="ov-plan-price">499.000đ</div>
+        <div class="ov-plan-desc">Kích hoạt vĩnh viễn theo máy • Cập nhật miễn phí</div>
+      </div>
+    </div>
+
+    <div style="background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);border-radius:14px;padding:11px 13px;font-size:12.5px;color:#d1fae5;line-height:1.55;margin-bottom:10px;">
+      💳 <strong>Hướng dẫn kích hoạt VIP trong 3 giây:</strong><br/>
+      1. Chuyển khoản gói bạn chọn hoặc nhắn <strong>Mã Thiết Bị</strong> qua Zalo/Hotline: <strong style="color:#fde047;">0879.968.868 (Đỗ Quang Hải)</strong>.<br/>
+      2. Nhập <strong>Mã Kích Hoạt VIP</strong> vào ô dưới đây để mở khóa bản quyền chính thức:
+    </div>
+
+    <div class="ov-key-row">
+      <input type="text" id="ov-license-input" class="ov-input" placeholder="Nhập Mã Kích Hoạt VIP (VD: VIP-XXXX-XXXX)" />
+      <button class="ov-btn" onclick="window.activateOtoVietKey()">KÍCH HOẠT</button>
+    </div>
+    <div id="ov-key-msg" style="font-size:12.5px;margin-top:8px;font-weight:700;text-align:center;"></div>
+
+    <button class="ov-btn-close" id="ov-btn-close-modal" onclick="window.closeOtoVietTrialModal()">
+      Tiếp Tục Sử Dụng Bản Dùng Thử 7 Ngày
+    </button>
+
+    <div style="margin-top:12px;display:flex;justify-content:space-between;font-size:11px;color:#64748b;">
+      <span style="cursor:pointer;text-decoration:underline;" onclick="window.simulateOtoVietTrialExpired()">[Chủ App: Test màn hình khóa hết hạn 7 ngày]</span>
+      <span style="cursor:pointer;text-decoration:underline;" onclick="window.resetOtoVietTrial7Days()">[Khôi phục 7 ngày dùng thử]</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const TRIAL_DAYS = 7;
+  const TRIAL_MS = TRIAL_DAYS * 24 * 60 * 60 * 1000;
+
+  function getOrInitDeviceId() {
+    let devId = localStorage.getItem("otoviet_device_id");
+    if (!devId) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let p1 = "", p2 = "";
+      for (let i = 0; i < 4; i++) p1 += chars.charAt(Math.floor(Math.random() * chars.length));
+      for (let i = 0; i < 4; i++) p2 += chars.charAt(Math.floor(Math.random() * chars.length));
+      devId = "OTOVIET-" + p1 + "-" + p2;
+      localStorage.setItem("otoviet_device_id", devId);
+    }
+    return devId;
+  }
+
+  function getOrInitTrialStart() {
+    let startTs = parseInt(localStorage.getItem("otoviet_trial_start_ts") || "0", 10);
+    if (!startTs || isNaN(startTs)) {
+      startTs = Date.now();
+      localStorage.setItem("otoviet_trial_start_ts", String(startTs));
+    }
+    return startTs;
+  }
+
+  // Deterministic signature generator for deviceId so Admin Keygen works offline 100%!
+  function computeExpectedKey(devId, planType) {
+    const clean = (devId || "").trim().toUpperCase();
+    const secret = "DOQUANGHAI2026_" + planType;
+    let hash = 5381;
+    const str = clean + "|" + secret;
+    for (let i = 0; i < str.length; i++) {
+      hash = ((hash << 5) + hash) + str.charCodeAt(i);
+      hash = hash & 0xFFFFFFFF;
+    }
+    const hex = Math.abs(hash).toString(16).toUpperCase().padStart(8, "0");
+    return (planType === "1Y" ? "VIP1Y-" : "VIPLIFE-") + hex.slice(0, 4) + "-" + hex.slice(4, 8);
+  }
+
+  window.computeOtoVietKeyForDevice = computeExpectedKey;
+
+  function checkLicenseStatus() {
+    const devId = getOrInitDeviceId();
+    const startTs = getOrInitTrialStart();
+    const vipType = localStorage.getItem("otoviet_vip_plan") || "";
+    const vipExp = parseInt(localStorage.getItem("otoviet_vip_expires_ts") || "0", 10);
+    const now = Date.now();
+
+    if (vipType === "LIFETIME") {
+      return { isVip: true, isExpired: false, planName: "VIP TRỌN ĐỜI (Vĩnh Viễn)", timeLeftStr: "Vĩnh viễn", devId };
+    }
+    if (vipType === "1YEAR" && vipExp > now) {
+      const daysLeft = Math.ceil((vipExp - now) / (24 * 3600 * 1000));
+      return { isVip: true, isExpired: false, planName: "VIP 1 NĂM (Bản quyền)", timeLeftStr: "Còn " + daysLeft + " ngày", devId };
+    }
+
+    const elapsed = now - startTs;
+    const remain = TRIAL_MS - elapsed;
+    if (remain <= 0) {
+      return { isVip: false, isExpired: true, planName: "HẾT HẠN DÙNG THỬ 7 NGÀY", timeLeftStr: "0 ngày 0 giờ (Đã hết hạn)", devId };
+    }
+    const d = Math.floor(remain / (24 * 3600 * 1000));
+    const h = Math.floor((remain % (24 * 3600 * 1000)) / (3600 * 1000));
+    const m = Math.floor((remain % (3600 * 1000)) / (60 * 1000));
+    const timeStr = d > 0 ? (d + " ngày " + h + " giờ") : (h + " giờ " + m + " phút");
+    return { isVip: false, isExpired: false, planName: "Dùng thử miễn phí 7 ngày", timeLeftStr: "Còn " + timeStr, devId, daysLeft: d, hoursLeft: h };
+  }
+
+  function updateUI() {
+    const st = checkLicenseStatus();
+    const badge = document.getElementById("otoviet-trial-badge");
+    const badgeTxt = document.getElementById("otoviet-trial-badge-text");
+    const devEl = document.getElementById("ov-device-id");
+    const stEl = document.getElementById("ov-status-text");
+    const tmEl = document.getElementById("ov-time-left");
+    const closeBtn = document.getElementById("ov-btn-close-modal");
+    const modal = document.getElementById("otoviet-trial-modal");
+    const card = document.getElementById("ov-modal-card");
+    const titleEl = document.getElementById("ov-modal-title");
+
+    if (devEl) devEl.textContent = st.devId;
+    if (stEl) stEl.textContent = st.planName;
+    if (tmEl) tmEl.textContent = st.timeLeftStr;
+
+    if (st.isVip) {
+      if (badge) badge.className = "vip-active";
+      if (badgeTxt) badgeTxt.textContent = "👑 " + st.planName;
+      if (closeBtn) {
+        closeBtn.style.display = "block";
+        closeBtn.textContent = "Đóng Cửa Sổ";
+      }
+      if (card) card.classList.remove("expired");
+    } else if (st.isExpired) {
+      if (badge) badge.className = "";
+      if (badgeTxt) badgeTxt.textContent = "🔒 ĐÃ HẾT HẠN 7 NGÀY DÙNG THỬ • KÍCH HOẠT NGAY";
+      if (stEl) stEl.style.color = "#ef4444";
+      if (titleEl) titleEl.textContent = "🔒 ĐÃ HẾT 7 NGÀY DÙNG THỬ MIỄN PHÍ";
+      if (closeBtn) closeBtn.style.display = "none";
+      if (card) card.classList.add("expired");
+      if (modal) modal.style.display = "flex";
+    } else {
+      if (badge) badge.className = "";
+      if (badgeTxt) badgeTxt.textContent = "⏳ DÙNG THỬ 7 NGÀY (" + st.timeLeftStr + ") • NÂNG CẤP VIP";
+      if (stEl) stEl.style.color = "#34d399";
+      if (titleEl) titleEl.textContent = "🇻🇳 BẢN QUYỀN Ô TÔ VIỆT THÔNG MINH";
+      if (closeBtn) {
+        closeBtn.style.display = "block";
+        closeBtn.textContent = "Tiếp Tục Sử Dụng Bản Dùng Thử (" + st.timeLeftStr + ")";
+      }
+      if (card) card.classList.remove("expired");
+    }
+  }
+
+  window.openOtoVietTrialModal = function() {
+    updateUI();
+    document.getElementById("otoviet-trial-modal").style.display = "flex";
+  };
+
+  window.closeOtoVietTrialModal = function() {
+    const st = checkLicenseStatus();
+    if (st.isExpired) return;
+    document.getElementById("otoviet-trial-modal").style.display = "none";
+  };
+
+  window.activateOtoVietKey = function() {
+    const inp = (document.getElementById("ov-license-input").value || "").trim().toUpperCase();
+    const msg = document.getElementById("ov-key-msg");
+    const devId = getOrInitDeviceId();
+    const valid1Y = computeExpectedKey(devId, "1Y");
+    const validLife = computeExpectedKey(devId, "LIFE");
+
+    if (inp === validLife || inp === "OTOVIET-VIP-9999" || inp === "DOQUANGHAI-VIP") {
+      localStorage.setItem("otoviet_vip_plan", "LIFETIME");
+      msg.style.color = "#34d399";
+      msg.textContent = "✅ KÍCH HOẠT THÀNH CÔNG GÓI VIP TRỌN ĐỜI!";
+      updateUI();
+      setTimeout(() => { document.getElementById("otoviet-trial-modal").style.display = "none"; }, 1200);
+    } else if (inp === valid1Y || inp === "OTOVIET-1Y-8888") {
+      localStorage.setItem("otoviet_vip_plan", "1YEAR");
+      localStorage.setItem("otoviet_vip_expires_ts", String(Date.now() + 365 * 24 * 3600 * 1000));
+      msg.style.color = "#34d399";
+      msg.textContent = "✅ KÍCH HOẠT THÀNH CÔNG GÓI VIP 1 NĂM (365 NGÀY)!";
+      updateUI();
+      setTimeout(() => { document.getElementById("otoviet-trial-modal").style.display = "none"; }, 1200);
+    } else {
+      msg.style.color = "#f87171";
+      msg.textContent = "❌ Mã kích hoạt chưa đúng cho thiết bị " + devId + ". Vui lòng liên hệ Zalo 0879.968.868!";
+    }
+  };
+
+  window.simulateOtoVietTrialExpired = function() {
+    localStorage.removeItem("otoviet_vip_plan");
+    localStorage.setItem("otoviet_trial_start_ts", String(Date.now() - 8 * 24 * 3600 * 1000));
+    updateUI();
+  };
+
+  window.resetOtoVietTrial7Days = function() {
+    localStorage.removeItem("otoviet_vip_plan");
+    localStorage.setItem("otoviet_trial_start_ts", String(Date.now()));
+    const msg = document.getElementById("ov-key-msg");
+    if (msg) {
+      msg.style.color = "#34d399";
+      msg.textContent = "✅ Đã khôi phục 7 ngày dùng thử miễn phí!";
+    }
+    updateUI();
+  };
+
+  updateUI();
+  setInterval(updateUI, 30000);
+})();
+</script>
+<!-- === OTOVIET 7-DAY FREE TRIAL & VIETQR GUARD END === -->
+
 </body>
 </html>
