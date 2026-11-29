@@ -1537,14 +1537,14 @@
     }
 
     // ================= 2. BẢN ĐỒ LỘ TRÌNH GPS ZERO-LAYER & XE DI CHUYỂN (LEAFLET + OSRM) =================
-    let lMap = null;
-    let carMarker = null;
-    let destMarker = null;
-    let routeLine = null;
-    let camMarkers = [];
-    let routeCoords = [];
-    let simTimer = null;
-    let simIndex = 0;
+    var lMap = null;
+    var carMarker = null;
+    var destMarker = null;
+    var routeLine = null;
+    var camMarkers = [];
+    var routeCoords = [];
+    var simTimer = null;
+    var simIndex = 0;
 
     const PRESET_ROUTES = {
       hanoi: {
@@ -1630,15 +1630,82 @@
       if (!lMap) return;
 
       stopSimulatedDrive();
-      let coords = [];
+      const basePts = fallbackWaypoints || [startCoord, endCoord];
+      let coords = interpolatePoints(basePts, 14);
+      document.getElementById('navRemainKm').textContent = '5.4 km';
+      document.getElementById('navRemainMin').textContent = '9 phút';
+      document.getElementById('zeroRemainKm').textContent = '5.4 km';
+      document.getElementById('zeroRemainMin').textContent = '9 phút';
+
+      function renderRouteOnMap(cList) {
+        routeCoords = cList;
+        simIndex = 0;
+
+        if (routeLine) lMap.removeLayer(routeLine);
+        routeLine = L.polyline(routeCoords, {
+          color: '#00f2fe',
+          weight: 6,
+          opacity: 0.94
+        }).addTo(lMap);
+
+        const carIcon = L.divIcon({
+          className: '',
+          html: '<div class="car-marker-pulse">🚘</div>',
+          iconSize: [38, 38],
+          iconAnchor: [19, 19]
+        });
+
+        if (carMarker) {
+          carMarker.setLatLng(routeCoords[0]);
+        } else {
+          carMarker = L.marker(routeCoords[0], { icon: carIcon }).addTo(lMap);
+        }
+
+        if (destMarker) lMap.removeLayer(destMarker);
+        destMarker = L.marker(routeCoords[routeCoords.length - 1]).addTo(lMap);
+        destMarker.bindPopup('<b>🏁 Đích đến:</b> ' + (routeTitle || 'Điểm đến'));
+
+        camMarkers.forEach(m => lMap.removeLayer(m));
+        camMarkers = [];
+        const cams = camsList || [
+          { pos: routeCoords[Math.floor(routeCoords.length * 0.35)], label: '📷 Cam Tốc Độ 60km/h' },
+          { pos: routeCoords[Math.floor(routeCoords.length * 0.7)], label: '📷 Cam Phạt Nguội NĐ168' }
+        ];
+        cams.forEach(c => {
+          if (!c.pos) return;
+          const camIcon = L.divIcon({
+            className: '',
+            html: `<div class="cam-marker-pin">${c.label}</div>`,
+            iconSize: [140, 24],
+            iconAnchor: [70, 12]
+          });
+          camMarkers.push(L.marker(c.pos, { icon: camIcon }).addTo(lMap));
+        });
+
+        lMap.fitBounds(routeLine.getBounds(), { padding: [24, 24] });
+        const stepMsg = 'Lộ trình: ' + (routeTitle || 'Đang dẫn đường GPS');
+        const camMsg = '📷 Đã ghim ' + cams.length + ' chốt Camera giám sát tốc độ trên lộ trình';
+        document.getElementById('navTurnInstruction').textContent = stepMsg;
+        document.getElementById('navCameraAlert').textContent = camMsg;
+        document.getElementById('heroGpsStatus').textContent = '⬆️ ' + stepMsg;
+        document.getElementById('heroGpsDesc').textContent = camMsg;
+      }
+
+      // Render immediately in 0ms so user sees route & moving car instantly!
+      renderRouteOnMap(coords);
 
       try {
+        const ctrl = new AbortController();
+        setTimeout(() => ctrl.abort(), 2500);
         const url = `https://router.project-osrm.org/route/v1/driving/${startCoord[1]},${startCoord[0]};${endCoord[1]},${endCoord[0]}?overview=full&geometries=geojson`;
-        const resp = await fetch(url);
+        const resp = await fetch(url, { signal: ctrl.signal });
         const data = await resp.json();
         if (data && data.routes && data.routes.length > 0) {
           const r = data.routes[0];
-          coords = r.geometry.coordinates.map(c => [c[1], c[0]]);
+          const osrmCoords = r.geometry.coordinates.map(c => [c[1], c[0]]);
+          if (osrmCoords.length > 2 && !simTimer) {
+            renderRouteOnMap(osrmCoords);
+          }
           const km = (r.distance / 1000).toFixed(1);
           const mins = Math.max(1, Math.round(r.duration / 60));
           document.getElementById('navRemainKm').textContent = km + ' km';
@@ -1647,67 +1714,6 @@
           document.getElementById('zeroRemainMin').textContent = mins + ' phút';
         }
       } catch (e) {}
-
-      if (coords.length < 2) {
-        const basePts = fallbackWaypoints || [startCoord, endCoord];
-        coords = interpolatePoints(basePts, 14);
-        document.getElementById('navRemainKm').textContent = '5.4 km';
-        document.getElementById('navRemainMin').textContent = '9 phút';
-        document.getElementById('zeroRemainKm').textContent = '5.4 km';
-        document.getElementById('zeroRemainMin').textContent = '9 phút';
-      }
-
-      routeCoords = coords;
-      simIndex = 0;
-
-      if (routeLine) lMap.removeLayer(routeLine);
-      routeLine = L.polyline(routeCoords, {
-        color: '#00f2fe',
-        weight: 6,
-        opacity: 0.94
-      }).addTo(lMap);
-
-      const carIcon = L.divIcon({
-        className: '',
-        html: '<div class="car-marker-pulse">🚘</div>',
-        iconSize: [38, 38],
-        iconAnchor: [19, 19]
-      });
-
-      if (carMarker) {
-        carMarker.setLatLng(routeCoords[0]);
-      } else {
-        carMarker = L.marker(routeCoords[0], { icon: carIcon }).addTo(lMap);
-      }
-
-      if (destMarker) lMap.removeLayer(destMarker);
-      destMarker = L.marker(routeCoords[routeCoords.length - 1]).addTo(lMap);
-      destMarker.bindPopup('<b>🏁 Đích đến:</b> ' + (routeTitle || 'Điểm đến'));
-
-      camMarkers.forEach(m => lMap.removeLayer(m));
-      camMarkers = [];
-      const cams = camsList || [
-        { pos: routeCoords[Math.floor(routeCoords.length * 0.35)], label: '📷 Cam Tốc Độ 60km/h' },
-        { pos: routeCoords[Math.floor(routeCoords.length * 0.7)], label: '📷 Cam Phạt Nguội NĐ168' }
-      ];
-      cams.forEach(c => {
-        if (!c.pos) return;
-        const camIcon = L.divIcon({
-          className: '',
-          html: `<div class="cam-marker-pin">${c.label}</div>`,
-          iconSize: [140, 24],
-          iconAnchor: [70, 12]
-        });
-        camMarkers.push(L.marker(c.pos, { icon: camIcon }).addTo(lMap));
-      });
-
-      lMap.fitBounds(routeLine.getBounds(), { padding: [24, 24] });
-      const stepMsg = 'Lộ trình: ' + (routeTitle || 'Đang dẫn đường GPS');
-      const camMsg = '📷 Đã ghim ' + cams.length + ' chốt Camera giám sát tốc độ trên lộ trình';
-      document.getElementById('navTurnInstruction').textContent = stepMsg;
-      document.getElementById('navCameraAlert').textContent = camMsg;
-      document.getElementById('heroGpsStatus').textContent = '⬆️ ' + stepMsg;
-      document.getElementById('heroGpsDesc').textContent = camMsg;
     }
 
     function selectPresetRoute(key, silent) {
