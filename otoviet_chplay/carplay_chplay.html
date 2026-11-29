@@ -2119,5 +2119,183 @@
 </script>
 <!-- === OTOVIET IOS SAFARI INSTALL BANNER END === -->
 
+
+<!-- === OTOVIET MOBILE DIRECT CONTROL UPGRADE START === -->
+<style>
+  /* CHẾ ĐỘ THAO TÁC TRỰC TIẾP 100% TRÊN ĐIỆN THOẠI (IPHONE / ANDROID) KHÔNG CẦN KẾT NỐI Ô TÔ */
+  #ov-mobile-quick-nav {
+    position: sticky;
+    top: 0;
+    z-index: 9990;
+    background: rgba(6, 11, 25, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid rgba(56, 189, 248, 0.45);
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65);
+  }
+  .ov-mob-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ov-mob-badge {
+    font-size: 12px;
+    font-weight: 900;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .ov-mob-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .ov-mob-tab {
+    background: rgba(30, 41, 59, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: #e2e8f0;
+    border-radius: 12px;
+    padding: 8px 4px;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .ov-mob-tab.active {
+    background: linear-gradient(135deg, #0284c7, #7c3aed);
+    border-color: #38bdf8;
+    color: #fff;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+  }
+  .ov-mob-tab span.ico {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  @media (max-width: 1120px) {
+    /* Đưa màn hình chính (Bản đồ, YouTube, AI, Luật NĐ168, Phạt nguội) lên ĐẦU TIÊN trên điện thoại! */
+    .dual-sim-grid {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    .car-dashboard-bezel {
+      order: -1 !important;
+      border-width: 2px !important;
+      border-radius: 18px !important;
+      padding: 8px !important;
+    }
+    .cp-dock {
+      display: none !important;
+    }
+    .car-screen-inner {
+      flex-direction: column !important;
+      min-height: auto !important;
+    }
+    .cp-body {
+      display: flex !important;
+      flex-direction: column !important;
+      padding: 6px !important;
+    }
+    .cp-stage-col {
+      order: -1 !important;
+      min-height: 420px !important;
+    }
+    #otoviet-trial-badge {
+      position: static !important;
+      margin: 4px auto !important;
+      width: fit-content !important;
+    }
+  }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  // 1. Chèn Thanh Điều Khiển Cảm Ứng Trực Tiếp Trên Điện Thoại ngay đầu trang
+  const navBar = document.createElement("div");
+  navBar.id = "ov-mobile-quick-nav";
+  navBar.innerHTML = `
+    <div class="ov-mob-top-row">
+      <span class="ov-mob-badge">📱 DÙNG TRỰC TIẾP TRÊN ĐIỆN THOẠI &amp; Ô TÔ (ĐỘC LẬP 100%)</span>
+      <button onclick="window.openOtoVietTrialModal && window.openOtoVietTrialModal()" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#020617;border:none;border-radius:999px;padding:4px 12px;font-size:11.5px;font-weight:900;cursor:pointer;">
+        ⏳ Dùng Thử 7 Ngày / Mở Khóa VIP
+      </button>
+    </div>
+    <div class="ov-mob-tabs">
+      <button class="ov-mob-tab" id="mTab_map" onclick="window.mobileDirectSwitchPane('map')">
+        <span class="ico">🗺️</span><span>Bản Đồ</span>
+      </button>
+      <button class="ov-mob-tab active" id="mTab_yt" onclick="window.mobileDirectSwitchPane('yt')">
+        <span class="ico">▶️</span><span>YouTube</span>
+      </button>
+      <button class="ov-mob-tab" id="mTab_ai" onclick="window.mobileDirectSwitchPane('ai')">
+        <span class="ico">🧠</span><span>Trợ Lý AI</span>
+      </button>
+      <button class="ov-mob-tab" id="mTab_obd" onclick="window.mobileDirectSwitchPane('obd')">
+        <span class="ico">🚦</span><span>Luật NĐ168</span>
+      </button>
+      <button class="ov-mob-tab" id="mTab_gg" onclick="window.mobileDirectSwitchPane('gg')">
+        <span class="ico">🚓</span><span>Phạt Nguội</span>
+      </button>
+      <button class="ov-mob-tab" id="mTab_cam" onclick="window.mobileDirectSwitchPane('cam')">
+        <span class="ico">📹</span><span>Cam 360°</span>
+      </button>
+    </div>
+  `;
+  document.body.insertBefore(navBar, document.body.firstChild);
+
+  // 2. Cập nhật tiêu đề rõ ràng: Không cần kết nối ô tô vẫn dùng độc lập 100% trên điện thoại
+  const bezelTitle = document.getElementById("carBezelBrandTitle");
+  if (bezelTitle) {
+    bezelTitle.textContent = "📱🚘 TRUNG TÂM ĐIỀU KHIỂN TRỰC TIẾP TRÊN ĐIỆN THOẠI & MÀN HÌNH XE (KHÔNG CẦN KẾT NỐI XE VẪN DÙNG 100%)";
+  }
+
+  // 3. Hàm chuyển tab trực tiếp trên điện thoại và cuộn mượt tới ngay khung tính năng
+  window.mobileDirectSwitchPane = function(pane) {
+    if (typeof window.switchViewMode === "function") {
+      window.switchViewMode("dual");
+    }
+    if (typeof window.switchCarScreenPane === "function") {
+      window.switchCarScreenPane(pane);
+    }
+    document.querySelectorAll(".ov-mob-tab").forEach(btn => btn.classList.remove("active"));
+    const activeBtn = document.getElementById("mTab_" + pane);
+    if (activeBtn) activeBtn.classList.add("active");
+
+    const stage = document.querySelector(".cp-stage-col") || document.getElementById("carScreenInner");
+    if (stage && window.innerWidth <= 1120) {
+      stage.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  // Bọc lại switchCarScreenPane để mỗi khi người dùng bấm bất kỳ nút nào trên điện thoại đều tự cuộn lên khung hiển thị
+  const origSwitchPane = window.switchCarScreenPane;
+  if (typeof origSwitchPane === "function") {
+    window.switchCarScreenPane = function(pane) {
+      origSwitchPane(pane);
+      document.querySelectorAll(".ov-mob-tab").forEach(btn => btn.classList.remove("active"));
+      const activeBtn = document.getElementById("mTab_" + pane);
+      if (activeBtn) activeBtn.classList.add("active");
+      const stage = document.querySelector(".cp-stage-col");
+      if (stage && window.innerWidth <= 1120) {
+        stage.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+  }
+});
+</script>
+<!-- === OTOVIET MOBILE DIRECT CONTROL UPGRADE END === -->
+
 </body>
 </html>
