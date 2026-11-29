@@ -1,0 +1,15 @@
+{
+  "app_name": "Ô Tô Việt Thông Minh",
+  "package": "vn.otovietthongminh.app",
+  "version_name": "4.6.0",
+  "version_code": 46,
+  "owner": "Đỗ Quang Hải",
+  "co_owner": "Nguyễn Thị Yến Nhi",
+  "phone_zalo": "0879968868",
+  "email": "dqhai183979@gmail.com",
+  "updated_at": "29/11/2026 22:21:40",
+  "apk_url": "https://raw.githubusercontent.com/X86-TN/auto-aff-release/main/otoviet_chplay/OtoVietThongMinh_Install.apk",
+  "aab_url": "https://raw.githubusercontent.com/X86-TN/auto-aff-release/main/otoviet_chplay/OtoVietThongMinh_Release_CHPlay.aab",
+  "ipa_url": "https://raw.githubusercontent.com/X86-TN/auto-aff-release/main/otoviet_chplay/OtoVietThongMinh_Release_AppStore.ipa",
+  "privacy_url": "https://raw.githubusercontent.com/X86-TN/auto-aff-release/main/otoviet_chplay/privacy_policy.html"
+}
