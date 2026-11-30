@@ -7762,6 +7762,7 @@ window.runCarYtSearch = function(autoPlay) {
     }
   }
 
+  window.openCarScreenSizeModal = function(){ if (typeof window.openCarBrandThemeModal === 'function') window.openCarBrandThemeModal(); };
   window.openVirtualKeyboardFor = function(targetOrId) {
     var el = (typeof targetOrId === 'string') ? document.getElementById(targetOrId) : targetOrId;
     if (!el) return;
