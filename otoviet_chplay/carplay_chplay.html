@@ -7903,10 +7903,10 @@ window.runCarYtSearch = function(autoPlay) {
   }, true);
 
   // Hook vào switchCarMainView để luôn gắn nút '⌨️ Gõ' cho các ô tìm kiếm trên Màn hình Ô tô
-  var _prevSwitchCarMainViewV69 = window.switchCarMainView;
-  if (typeof _prevSwitchCarMainViewV69 === 'function') {
-    window.switchCarMainView = function(pane, btnEl) {
-      _prevSwitchCarMainViewV69(pane, btnEl);
+  var _prevSwitchCarStageV69 = window.switchCarStage;
+  if (typeof _prevSwitchCarStageV69 === 'function') {
+    window.switchCarStage = function(pane, btnEl) {
+      _prevSwitchCarStageV69(pane, btnEl);
       setTimeout(attachVirtualKeyboardButtonsToDynamicInputs, 40);
     };
   }
