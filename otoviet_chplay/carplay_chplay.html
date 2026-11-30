@@ -7539,6 +7539,24 @@ window.runCarYtSearch = function(autoPlay) {
       return chars.join('');
     }
 
+    // Kiểm tra âm tiết Tiếng Việt hợp lệ: Một từ đơn Tiếng Việt KHÔNG BAO GIỜ có phụ âm xen giữa 2 cụm nguyên âm (như bo-le-ro, re-mix, ka-ra-o-ke, ca-me-ra)
+    var seenVowel = false;
+    var seenConsonantAfterVowel = false;
+    for (var cIdx = 0; cIdx < len; cIdx++) {
+      var isV = !!CHAR_TO_BASE_TONE[chars[cIdx]];
+      // 'qu' hoặc 'gi' đầu từ không tính là cụm nguyên âm tách biệt
+      if (cIdx === 1 && isV && chars[0].toLowerCase() === 'q' && chars[1].toLowerCase() === 'u') continue;
+      if (isV) {
+        if (seenConsonantAfterVowel) {
+          // Có nguyên âm thứ 2 xuất hiện sau phụ âm -> Từ tiếng nước ngoài đa âm tiết (bolero, remix, karaoke, vinfast), không tự bỏ dấu Telex!
+          return null;
+        }
+        seenVowel = true;
+      } else if (seenVowel) {
+        seenConsonantAfterVowel = true;
+      }
+    }
+
     var circumflexMap = {
       'a': { 'a': 'â', 'w': 'ă' },
       'e': { 'e': 'ê' },
@@ -7548,6 +7566,10 @@ window.runCarYtSearch = function(autoPlay) {
     for (var i = len - 1; i >= 0; i--) {
       var info = CHAR_TO_BASE_TONE[chars[i]];
       if (info && circumflexMap[info.base] && circumflexMap[info.base][keyLower]) {
+        // Với aa->â, ee->ê, oo->ô: chỉ áp dụng khi gõ liền nhau hoặc trong cùng cụm nguyên âm cuối (chưa có phụ âm chặn sau)
+        if ((keyLower === 'a' || keyLower === 'e' || keyLower === 'o') && seenConsonantAfterVowel) {
+          break;
+        }
         var newBase = circumflexMap[info.base][keyLower];
         chars[i] = makeVowelChar(newBase, info.tone, info.isUpper);
         return chars.join('');
