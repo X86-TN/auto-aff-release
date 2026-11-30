@@ -1692,7 +1692,7 @@
       refreshTrialStatus();
       setTimeout(function() {
         initLeafletMapIfNeeded();
-        if (lMap) lMap.invalidateSize();
+        if (lMap) lMap.invalidateSize(); if (typeof enableContinuousLiveGps === 'function') enableContinuousLiveGps(false);
       }, 150);
     }
 
@@ -1838,7 +1838,7 @@
         fetchRealOsrmRoute([curLatLng.lat, curLatLng.lng], [destLat, destLng], 'Điểm đã chọn trên Bản đồ');
       });
 
-      selectPresetRoute('hanoi', true);
+      if (typeof enableContinuousLiveGps === 'function') { enableContinuousLiveGps(false); } else { selectPresetRoute('gia_lai', true); }
     }
 
     function interpolatePoints(pts, stepsPerSeg) {
@@ -1961,7 +1961,7 @@
 
     function startSimulatedDrive() {
       if (!lMap) initLeafletMapIfNeeded();
-      if (!routeCoords || routeCoords.length < 2) selectPresetRoute('hanoi', true);
+      if (!routeCoords || routeCoords.length < 2) if (typeof enableContinuousLiveGps === 'function') { enableContinuousLiveGps(false); } else { selectPresetRoute('gia_lai', true); }
       if (simTimer) clearInterval(simTimer);
 
       ['btnSimDrive', 'btnZeroDrive'].forEach(id => {
@@ -2186,7 +2186,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       setTimeout(function() {
         initLeafletMapIfNeeded();
-        if (lMap) lMap.invalidateSize();
+        if (lMap) lMap.invalidateSize(); if (typeof enableContinuousLiveGps === 'function') enableContinuousLiveGps(false);
       }, 120);
     }
 
@@ -4019,7 +4019,7 @@ window.switchCarStage = function(pane) {
     if (mSlot && mapEl) {
       mSlot.appendChild(mapEl);
       mapEl.style.height = '265px';
-      setTimeout(function() { if (lMap) lMap.invalidateSize(); }, 120);
+      setTimeout(function() { if (lMap) lMap.invalidateSize(); if (typeof enableContinuousLiveGps === 'function') enableContinuousLiveGps(false); }, 120);
     }
     var ySlot = document.getElementById('carYtMountSlot');
     if (ySlot && ytWrap) {
@@ -4065,7 +4065,7 @@ window.switchCarStage = function(pane) {
     if (mSlot2 && mapEl) {
       mSlot2.appendChild(mapEl);
       mapEl.style.height = '285px';
-      setTimeout(function() { if (lMap) lMap.invalidateSize(); }, 120);
+      setTimeout(function() { if (lMap) lMap.invalidateSize(); if (typeof enableContinuousLiveGps === 'function') enableContinuousLiveGps(false); }, 120);
     }
   } else if (pane === 'ai') {
     title.textContent = '🧠 TRỢ LÝ AI CHATBOT & ĐIỀU KHIỂN GIỌNG NÓI NỮ TIẾNG VIỆT TRÊN MÀN HÌNH XE';
@@ -4447,7 +4447,7 @@ window.switchCarStage = function(pane) {
     if (mSlot && mapEl) {
       mSlot.appendChild(mapEl);
       mapEl.style.height = '265px';
-      setTimeout(function() { if (lMap) lMap.invalidateSize(); }, 120);
+      setTimeout(function() { if (lMap) lMap.invalidateSize(); if (typeof enableContinuousLiveGps === 'function') enableContinuousLiveGps(false); }, 120);
     }
     var ySlot = document.getElementById('carYtMountSlot');
     if (ySlot && ytWrap) {
@@ -4518,7 +4518,7 @@ window.switchCarStage = function(pane) {
     if (mSlot2 && mapEl) {
       mSlot2.appendChild(mapEl);
       mapEl.style.height = '265px';
-      setTimeout(function() { if (lMap) lMap.invalidateSize(); }, 120);
+      setTimeout(function() { if (lMap) lMap.invalidateSize(); if (typeof enableContinuousLiveGps === 'function') enableContinuousLiveGps(false); }, 120);
     }
   } else if (pane === 'ai') {
     title.textContent = '🧠 TRỢ LÝ AI CHATBOT & ĐIỀU KHIỂN GIỌNG NÓI NỮ TIẾNG VIỆT TRÊN MÀN HÌNH XE';
