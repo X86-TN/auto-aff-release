@@ -2228,11 +2228,11 @@
       if (name === 'yt') {
         if (ytMiniDock) ytMiniDock.style.display = 'none';
         if (ytWrap && ytMainSlot && ytWrap.parentElement !== ytMainSlot) {
-          /* Zero-Reload: keep ytWrap in place */
+          void(0);
         }
       } else if (ytIsPlaying && ytWrap && ytMiniSlot && ytMiniDock) {
         if (ytWrap.parentElement !== ytMiniSlot) {
-          /* Zero-Reload: keep ytWrap in place */
+          void(0);
         }
         ytMiniDock.style.display = 'block';
       }
@@ -2556,7 +2556,7 @@
       const wrapper = document.getElementById('ytPlayerWrapper');
       const mainSlot = document.getElementById('ytMainStageSlot');
       if (wrapper && mainSlot && wrapper.parentElement !== mainSlot) {
-        /* Zero-Reload: keep ytWrap in place */
+        void(0);
       }
     }
 
@@ -3930,12 +3930,12 @@ function restoreMapAndYtToPhoneSlots(activeScreenName) {
   if (ytWrap) {
     if (activeScreenName === 'yt' && ytMainSlot) {
       if (ytMiniDock) ytMiniDock.style.display = 'none';
-      if (ytWrap.parentElement !== ytMainSlot) /* Zero-Reload: keep ytWrap in place */
+      if (ytWrap.parentElement !== ytMainSlot) void(0);
     } else if (ytIsPlaying && ytMiniSlot && ytMiniDock) {
-      if (ytWrap.parentElement !== ytMiniSlot) /* Zero-Reload: keep ytWrap in place */
+      if (ytWrap.parentElement !== ytMiniSlot) void(0);
       ytMiniDock.style.display = 'block';
     } else if (ytMainSlot && ytWrap.parentElement !== ytMainSlot) {
-      /* Zero-Reload: keep ytWrap in place */
+      void(0);
     }
   }
 }
@@ -4057,7 +4057,7 @@ window.switchCarStage = function(pane) {
   var ytWrap = document.getElementById('ytPlayerWrapper');
   var ytMainSlot = document.getElementById('ytMainStageSlot');
   if (ytWrap && ytMainSlot && ytWrap.parentElement !== ytMainSlot) {
-    /* Zero-Reload: keep ytWrap in place */
+    void(0);
   }
 
   var curYtVal = (document.getElementById('ytQueryInput') && document.getElementById('ytQueryInput').value) || 'NONSTOP 2025 DJ THÁI HOÀNG';
@@ -4093,7 +4093,7 @@ window.switchCarStage = function(pane) {
     }
     var ySlot = document.getElementById('carYtMountSlot');
     if (ySlot && ytWrap) {
-      /* Zero-Reload: overlay ytWrap over ySlot */
+      void(0);
     }
   } else if (pane === 'yt') {
     title.textContent = '▶️ RẠP YOUTUBE 4K KHÔNG QUẢNG CÁO TRÊN MÀN HÌNH XE (ĐỒNG BỘ TÌM KIẾM & GIỌNG NÓI 100%)';
@@ -4113,7 +4113,7 @@ window.switchCarStage = function(pane) {
 
     var ySlot2 = document.getElementById('carYtMountSlot');
     if (ySlot2 && ytWrap) {
-      /* Zero-Reload: overlay ytWrap over ySlot2 */
+      void(0);
     }
     syncCarYtFeedClone();
   } else if (pane === 'map') {
@@ -4476,7 +4476,7 @@ window.switchCarStage = function(pane) {
   var ytWrap = document.getElementById('ytPlayerWrapper');
   var ytMainSlot = document.getElementById('ytMainStageSlot');
   if (ytWrap && ytMainSlot && ytWrap.parentElement !== ytMainSlot) {
-    /* Zero-Reload: keep ytWrap in place */
+    void(0);
   }
 
   var curYtVal = (document.getElementById('ytQueryInput') && document.getElementById('ytQueryInput').value) || 'NONSTOP 2025 DJ THÁI HOÀNG';
@@ -4521,7 +4521,7 @@ window.switchCarStage = function(pane) {
     }
     var ySlot = document.getElementById('carYtMountSlot');
     if (ySlot && ytWrap) {
-      /* Zero-Reload: overlay ytWrap over ySlot */
+      void(0);
       setTimeout(function() {
         if (!ytApiReady || !ytApiPlayer) { rebindYtPlayerInCurrentSlot(ytCurrentVid, ytIsPlaying); }
       }, 60);
@@ -4557,7 +4557,7 @@ window.switchCarStage = function(pane) {
 
     var ySlot2 = document.getElementById('carYtMountSlot');
     if (ySlot2 && ytWrap) {
-      /* Zero-Reload: overlay ytWrap over ySlot2 */
+      void(0);
       setTimeout(function() {
         if (!ytApiReady || !ytApiPlayer) { rebindYtPlayerInCurrentSlot(ytCurrentVid, ytIsPlaying); }
       }, 60);
@@ -5709,9 +5709,7 @@ window.copySosGpsMessage = function() {
     }
   } catch (e) {}
   window.speakVi('Đã sao chép tin nhắn cứu hộ khẩn cấp kèm link bản đồ Google Maps vị trí chính xác của xe vào bộ nhớ. Bác tài có thể dán gửi Zalo hoặc tin nhắn ngay!');
-  alert('✅ ĐÃ COPY TIN NHẮN CỨU HỘ KÈM LINK GOOGLE MAPS VỊ TRÍ XE:
-
-' + msg);
+  alert('✅ ĐÃ COPY TIN NHẮN CỨU HỘ KÈM LINK GOOGLE MAPS VỊ TRÍ XE: ' + msg);
 };
 
 window.openNearestHospitalOrGarage = function(type) {
