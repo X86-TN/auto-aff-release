@@ -16,9 +16,9 @@
             <key>Label</key>
             <string>Nhà Việt</string>
             <key>PayloadDescription</key>
-            <string>Cài đặt ứng dụng Nhà Việt Thông Minh v6.1 (Giọng nói Yến ơi, Tuya 16A, Hồng ngoại IR/RF &amp; ViệtDesk AI) lên Màn hình chính iPhone / iPad</string>
+            <string>Cài đặt ứng dụng Nhà Việt Thông Minh v7.0 chuẩn Apple iOS — Điều khiển nhà thật 4G/5G &amp; Chatbot Yến ơi</string>
             <key>PayloadDisplayName</key>
-            <string>Nhà Việt Thông Minh (iOS App)</string>
+            <string>Nhà Việt Thông Minh (iOS v7.0)</string>
             <key>PayloadIdentifier</key>
             <string>vn.nhavietthongminh.app.webclip</string>
             <key>PayloadType</key>
@@ -30,17 +30,17 @@
             <key>Precomposed</key>
             <true/>
             <key>URL</key>
-            <string>https://x86-tn.github.io/auto-aff-release/nhaviet_ios/index.html</string>
+            <string>https://x86-tn.github.io/auto-aff-release/nhaviet_ios/index.html?v=7.0</string>
         </dict>
     </array>
     <key>PayloadDescription</key>
-    <string>Hồ sơ cài đặt chính thức ứng dụng Nhà Việt Thông Minh v6.1 cho iPhone &amp; iPad. Mở tràn màn hình như App Store. Chủ quản: Đỗ Quang Hải &amp; Nguyễn Thị Yến Nhi • Hotline/Zalo: 0876.88.4444 / 0879.96.8868</string>
+    <string>Hồ sơ cài đặt chính thức ứng dụng Nhà Việt Thông Minh v7.0 cho iPhone &amp; iPad. Chủ quản: Đỗ Quang Hải &amp; Nguyễn Thị Yến Nhi • Zalo: 0876.88.4444 / 0879.96.8868</string>
     <key>PayloadDisplayName</key>
-    <string>Nhà Việt Thông Minh — Bộ Cài iOS Chính Thức (v6.1)</string>
+    <string>Nhà Việt Thông Minh — Bộ Cài iOS Chính Thức (v7.0)</string>
     <key>PayloadIdentifier</key>
     <string>vn.nhavietthongminh.app.profile</string>
     <key>PayloadOrganization</key>
-    <string>Nhà Việt Thông Minh • Quang Hải (0876.88.4444)</string>
+    <string>Nhà Việt Thông Minh • Quang Hải</string>
     <key>PayloadRemovalDisallowed</key>
     <false/>
     <key>PayloadType</key>
