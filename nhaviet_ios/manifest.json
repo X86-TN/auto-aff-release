@@ -1,12 +1,12 @@
 {
-  "name": "Nhà Việt Thông Minh - Apple iOS Smart Home",
+  "name": "Nhà Việt Thông Minh - Smart Home iOS",
   "short_name": "Nhà Việt",
-  "description": "Ứng dụng Nhà Việt Thông Minh v7.0 tối giản chuẩn iOS cho iPhone — Điều khiển nhà thật 4G/5G & Chatbot 'Yến ơi'.",
-  "start_url": "./index.html?v=7.0",
+  "description": "Nhà Việt Thông Minh v7.5 — Trống Đồng Đông Sơn, Đồ họa 3D, Giọng nói 'Yến ơi', Công tắc 16A & Cầu nối Nhà Thật 4G/5G.",
+  "start_url": "./index.html?v=7.5",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090d16",
-  "theme_color": "#090d16",
+  "background_color": "#0b1120",
+  "theme_color": "#7f1d1d",
   "orientation": "portrait-primary",
   "icons": [
     {
