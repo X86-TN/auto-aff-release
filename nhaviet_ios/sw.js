@@ -1,5 +1,5 @@
-const CACHE_NAME = 'nhaviet-ios-v70';
-const ASSETS = ['./', './index.html', './ios_install.html', './manifest.json', './icon-180.png', './icon-192.png', './yen_oi_avatar.jpg'];
+const CACHE_NAME = 'nhaviet-ios-v75';
+const ASSETS = ['./', './index.html', './ios_install.html', './manifest.json', './icon-180.png', './icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).catch(() => {}));
   self.skipWaiting();
