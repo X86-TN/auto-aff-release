@@ -16,9 +16,9 @@
             <key>Label</key>
             <string>Nhà Việt</string>
             <key>PayloadDescription</key>
-            <string>Cài đặt ứng dụng Nhà Việt Thông Minh v7.0 chuẩn Apple iOS — Điều khiển nhà thật 4G/5G &amp; Chatbot Yến ơi</string>
+            <string>Nhà Việt Thông Minh v7.5 — Trống Đồng, Đồ họa 3D, Giọng nói Yến ơi &amp; Nhà Thật 4G/5G</string>
             <key>PayloadDisplayName</key>
-            <string>Nhà Việt Thông Minh (iOS v7.0)</string>
+            <string>Nhà Việt Thông Minh (iOS v7.5)</string>
             <key>PayloadIdentifier</key>
             <string>vn.nhavietthongminh.app.webclip</string>
             <key>PayloadType</key>
@@ -30,13 +30,13 @@
             <key>Precomposed</key>
             <true/>
             <key>URL</key>
-            <string>https://x86-tn.github.io/auto-aff-release/nhaviet_ios/index.html?v=7.0</string>
+            <string>https://x86-tn.github.io/auto-aff-release/nhaviet_ios/index.html?v=7.5</string>
         </dict>
     </array>
     <key>PayloadDescription</key>
-    <string>Hồ sơ cài đặt chính thức ứng dụng Nhà Việt Thông Minh v7.0 cho iPhone &amp; iPad. Chủ quản: Đỗ Quang Hải &amp; Nguyễn Thị Yến Nhi • Zalo: 0876.88.4444 / 0879.96.8868</string>
+    <string>Hồ sơ cài đặt chính thức Nhà Việt Thông Minh v7.5 cho iPhone &amp; iPad. Chủ quản: Đỗ Quang Hải &amp; Nguyễn Thị Yến Nhi</string>
     <key>PayloadDisplayName</key>
-    <string>Nhà Việt Thông Minh — Bộ Cài iOS Chính Thức (v7.0)</string>
+    <string>Nhà Việt Thông Minh — Bộ Cài iOS (v7.5)</string>
     <key>PayloadIdentifier</key>
     <string>vn.nhavietthongminh.app.profile</string>
     <key>PayloadOrganization</key>
